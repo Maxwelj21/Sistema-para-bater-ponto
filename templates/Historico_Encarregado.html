@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Pontos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-funcionario">
+    <div class="funcionario-container">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<ul class="flash-messages">{% for category, message in messages %}<li class="{{ category }} flash-{{ category }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+
+        <h1 class="welcome-message management-title"><i class="fas fa-calendar-alt"></i> Histórico de Pontos</h1>
+
+        {% if nivel_acesso == 'rh' %}
+            <h2 class="section-title">Visualização Total (Todos os Setores)</h2>
+            <a href="{{ url_for('dashboard_rh') }}" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Painel RH</a>
+        {% else %}
+            <h2 class="section-title">Visualização Setorial (Setor: {{ setor }})</h2>
+            <a href="{{ url_for('dashboard_encarregado') }}" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Painel Encarregado</a>
+        {% endif %}
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Data</th>
+                        <th>P1</th>
+                        <th>P2</th>
+                        <th>P3</th>
+                        <th>P4</th>
+                        <th>Status</th>
+                        {% if nivel_acesso == 'encarregado' %}
+                        <th>Ações</th>
+                        {% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ponto in historico %}
+                    <tr>
+                        <td>{{ ponto.nome or '-' }}</td>
+                        <td>{{ ponto.data or '-' }}</td>
+                        <td>{{ ponto.ponto1 or 'FALTA' }}</td>
+                        <td>{{ ponto.ponto2 or '-' }}</td>
+                        <td>{{ ponto.ponto3 or '-' }}</td>
+                        <td>{{ ponto.ponto4 or '-' }}</td>
+                        <td>
+                            {% if ponto.abono == 'FALTA ABONADA' %}
+                                <span class="tag-abono">ABONADO</span>
+                            {% elif not ponto.ponto1 %}
+                                <span class="tag-falta">FALTA</span>
+                            {% else %}
+                                <span class="tag-presente">PRESENTE</span>
+                            {% endif %}
+                        </td>
+                        
+                        {% if nivel_acesso == 'encarregado' %}
+                        <td>
+                            {% if not ponto.ponto1 and not ponto.abono %}
+                                <form action="{{ url_for('abonar_falta', ponto_id=ponto.id) }}" method="POST" onsubmit="return confirm('Deseja realmente abonar a falta nesta data?');">
+                                    <button type="submit" class="btn-abono"><i class="fas fa-check"></i> Abonar</button>
+                                </form>
+                            {% elif ponto.abono %}
+                                <span class="text-success">Abonado</span>
+                            {% else %}
+                                <span class="text-info">Pontos Batidos</span>
+                            {% endif %}
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+</body>
+</html>

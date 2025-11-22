@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Ponto - Gestão</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-funcionario">
+    <div class="funcionario-container">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<ul class="flash-messages">{% for category, message in messages %}<li class="flash-{{ category }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+
+        <h1 class="management-title">
+            {% if perfil == 'Encarregado' %}
+                <i class="fas fa-users"></i> Histórico do Setor {{ setor }}
+            {% else %}
+                <i class="fas fa-globe"></i> Histórico Geral (RH)
+            {% endif %}
+        </h1>
+        
+        {% if perfil == 'Encarregado' %}
+            <a href="{{ url_for('dashboard_encarregado') }}" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Painel</a>
+        {% else %}
+            <a href="{{ url_for('dashboard_rh') }}" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Painel RH</a>
+        {% endif %}
+
+        <div class="search-form-container">
+            <h3 class="section-title">Filtrar Histórico</h3>
+            <form action="{{ url_for('ver_historico') }}" method="GET" class="search-form">
+                <input type="date" name="data_inicio" value="{{ data_inicio }}" placeholder="Data de Início">
+                <input type="date" name="data_fim" value="{{ data_fim }}" placeholder="Data Final">
+                
+                {% if perfil == 'RH' %}
+                <select name="setor_filtro">
+                    <option value="">Todos os Setores</option>
+                    </select>
+                {% endif %}
+
+                <button type="submit" class="btn-continue"><i class="fas fa-search"></i> Buscar</button>
+            </form>
+        </div>
+
+        <h2 class="section-title mt-4">Registros Encontrados ({{ historico|length }})</h2>
+
+        {% if historico|length == 0 %}
+            <div class="no-records-message">
+                <i class="fas fa-exclamation-circle"></i> Nenhum registro de ponto encontrado para o período/filtro selecionado.
+            </div>
+        {% else %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            {% if perfil == 'RH' %}<th>Setor</th>{% endif %}
+                            <th>Matrícula</th>
+                            <th>Nome</th>
+                            <th>Data</th>
+                            <th>Ponto 1</th>
+                            <th>Ponto 2</th>
+                            <th>Ponto 3</th>
+                            <th>Ponto 4</th>
+                            <th>Status</th>
+                            {% if perfil in ['Encarregado', 'RH'] %}
+                            <th>Ações</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for registro in historico %}
+                        <tr>
+                            {% if perfil == 'RH' %}<td>{{ registro.setor or '-' }}</td>{% endif %}
+                            <td>{{ registro.matricula }}</td>
+                            <td>{{ registro.nome }}</td>
+                            <td>{{ registro.data | truncate(10, True, '') or '-' }}</td>
+                            <td class="{{ 'missed' if not registro.ponto1 else '' }}">{{ registro.ponto1 or 'FALTA' }}</td>
+                            <td>{{ registro.ponto2 or '-' }}</td>
+                            <td>{{ registro.ponto3 or '-' }}</td>
+                            <td class="{{ 'missed' if not registro.ponto4 and registro.ponto1 else '' }}">{{ registro.ponto4 or '-' }}</td>
+                            <td>
+                                {% if registro.abono %}
+                                    <span class="tag-abono">ABONADO ({{ registro.abono }})</span>
+                                {% elif not registro.ponto1 %}
+                                    <span class="tag-falta">FALTA</span>
+                                {% elif not registro.ponto4 %}
+                                    <span class="tag-warning">INCOMPLETO</span>
+                                {% else %}
+                                    <span class="tag-presente">COMPLETO</span>
+                                {% endif %}
+                            </td>
+                            
+                            {% if perfil in ['Encarregado', 'RH'] %}
+                            <td>
+                                {% if not registro.ponto1 and not registro.abono %}
+                                    <form action="{{ url_for('abonar_falta', ponto_id=registro.id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Deseja realmente abonar a falta para o funcionário {{ registro.nome }} nesta data?');">
+                                        <button type="submit" class="action-button btn-abono"><i class="fas fa-check"></i> Abonar Falta</button>
+                                    </form>
+                                {% elif registro.abono %}
+                                    <button class="action-button btn-abono" disabled>Abonada</button>
+                                {% else %}
+                                    <span class="text-info">Pontos Batidos</span>
+                                {% endif %}
+                            </td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

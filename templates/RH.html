@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel RH - Sistema de Ponto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-funcionario">
+    <div class="funcionario-container">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<ul class="flash-messages">{% for category, message in messages %}<li class="{% if category == 'error' %}error{% elif category == 'success' %}success{% else %}info{% endif %} flash-{{ category }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+        
+        <h1 class="welcome-message management-title"><i class="fas fa-users-cog"></i> Painel de Recursos Humanos</h1>
+        <h2 class="section-title">Bem-vindo(a), {{ username }}</h2>
+        
+        <div class="dashboard-grid large-actions">
+            
+            <button onclick="window.location.href='{{ url_for('descontar_salario') }}'" 
+                    class="action-button square-button action-rh {% if user.perfil != 'RH' %}disabled{% endif %}" 
+                    {% if user.perfil != 'RH' %}disabled{% endif %}>
+                <i class="fas fa-money-bill-wave icon-large"></i>
+                <span class="button-text">Lançar Desconto Salarial</span>
+            </button>
+            
+            <button onclick="window.location.href='{{ url_for('gestao_funcionarios') }}'"
+                    class="action-button square-button action-rh {% if user.perfil != 'RH' %}disabled{% endif %}"
+                    style="background-color: #28a745; color: white;">
+                <i class="fas fa-user-plus icon-large"></i>
+                <span class="button-text">Adicionar / Remover Funcionários</span>
+            </button>
+            
+            <button onclick="window.location.href='{{ url_for('ver_historico') }}'" 
+                    class="action-button square-button action-management">
+                <i class="fas fa-clipboard-list icon-large"></i>
+                <span class="button-text">Ver Histórico Geral</span>
+                <span class="small-text">(Inclui Abono de Faltas)</span>
+            </button>
+            
+        </div>
+        
+        <h3 class="section-title mt-4">Status Rápido do Ponto (Hoje)</h3>
+        
+        <div class="status-grid">
+            {% if status %}
+                <div class="status-item status-presente">
+                    <i class="fas fa-check-circle"></i>
+                    <strong>Presentes:</strong> {{ status.presentes }}
+                </div>
+                <div class="status-item status-ausente">
+                    <i class="fas fa-times-circle"></i>
+                    <strong>Ausentes:</strong> {{ status.ausentes }}
+                </div>
+                <div class="status-item status-almoco">
+                    <i class="fas fa-coffee"></i>
+                    <strong>Em Almoço:</strong> {{ status.almoco }}
+                </div>
+                <div class="status-item status-total">
+                    <i class="fas fa-users"></i>
+                    <strong>Total de Funcionários:</strong> {{ status.total }}
+                </div>
+            {% else %}
+                <p>Nenhum dado de status rápido disponível.</p>
+            {% endif %}
+        </div>
+        
+        <hr class="separator">
+
+        <div class="personal-actions">
+            
+            <button onclick="window.location.href='{{ url_for('tela_funcionario') }}'" 
+                    class="action-button square-button action-personal">
+                <i class="fas fa-fingerprint icon-large"></i>
+                <span class="button-text">Bater Meu Ponto</span>
+            </button>
+            
+            <button onclick="window.location.href='{{ url_for('logout') }}'" 
+                    class="action-button small-icon-button" style="background-color: #dc3545; color: white;">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="button-text">Sair</span>
+            </button>
+            
+        </div>
+        
+    </div>
+</body>
+</html>

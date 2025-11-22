@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desconto Salarial (RH)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-funcionario">
+    <div class="funcionario-container">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<ul class="flash-messages">{% for category, message in messages %}<li class="{{ category }} flash-{{ category }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+
+        <h1 class="welcome-message management-title"><i class="fas fa-money-bill-wave"></i> Lançamento de Desconto Salarial (Simulação)</h1>
+        <a href="{{ url_for('dashboard_rh') }}" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Painel RH</a>
+
+        <div class="form-card mt-4">
+            <h3 class="section-title">Registrar Desconto</h3>
+            <form action="{{ url_for('descontar_salario') }}" method="POST" class="form-grid">
+                
+                <select name="matricula_desconto" required>
+                    <option value="" disabled selected>Selecione o Funcionário (Cadastro)</option>
+                    {% for func in funcionarios %}
+                        <option value="{{ func.cadastro }}">{{ func.nome }} ({{ func.cadastro }})</option>
+                    {% endfor %}
+                </select>
+
+                <input type="number" step="0.01" name="valor_desconto" placeholder="Valor do Desconto (R$)" required min="0.01">
+                
+                <input type="text" name="motivo_desconto" placeholder="Motivo do Desconto (Ex: Atraso, Falta)" required>
+                
+                <button type="submit" class="btn-continue full-width-btn" style="background-color: #ffc107; color: black;">LANÇAR DESCONTO</button>
+            </form>
+        </div>
+
+        <p class="text-info mt-4">
+            <i class="fas fa-info-circle"></i> 
+        </p>
+        
+    </div>
+</body>
+</html>

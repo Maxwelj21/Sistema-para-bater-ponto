@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard do Funcionário</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-funcionario">
+    <div class="funcionario-container">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<ul class="flash-messages">{% for category, message in messages %}<li class="{{ category }} flash-{{ category }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+
+        <h1 class="welcome-message"><i class="fas fa-user"></i> Bem-vindo(a), {{ username }}!</h1>
+        <h2 class="section-title">Meu Ponto Diário (Setor: {{ user.setor }})</h2>
+
+        <div class="point-status-grid">
+            
+            {% set labels = ['Entrada (P1)', 'Saída Almoço (P2)', 'Retorno Almoço (P3)', 'Saída Final (P4)'] %}
+            
+            {% for i in range(4) %}
+                {% set ponto_valor = pontos[i] %}
+                <div class="point-item {% if ponto_valor == 'ABONADO' %}point-abono{% elif ponto_valor %}point-registered{% else %}point-missed{% endif %}">
+                    <span class="point-label">{{ labels[i] }}</span>
+                    <p class="point-time">
+                        {% if ponto_valor == 'ABONADO' %}
+                            ABONADO
+                        {% elif ponto_valor %}
+                            {{ ponto_valor }}
+                        {% else %}
+                            --:--
+                        {% endif %}
+                    </p>
+                </div>
+            {% endfor %}
+            
+        </div>
+        
+        <div class="main-action-area">
+            <form action="{{ url_for('bater_ponto') }}" method="POST">
+                <button type="submit" class="action-button large-circle-button">
+                    <i class="fas fa-fingerprint icon-large"></i>
+                    <span class="button-text">BATER MEU PRÓXIMO PONTO</span>
+                    <span class="small-text">({{ labels[pontos | select('none') | list | length] | default('Jornada Completa') }})</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="dashboard-grid mt-4">
+            
+            <button onclick="window.location.href='{{ url_for('ver_historico') }}'" 
+                    class="action-button small-icon-button square-button">
+                <i class="fas fa-calendar-alt"></i>
+                <span class="button-text">Ver Meu Histórico</span>
+            </button>
+            
+            <button onclick="window.location.href='{{ url_for('logout') }}'" 
+                    class="action-button small-icon-button square-button action-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span class="button-text">Sair</span>
+            </button>
+            
+        </div>
+    </div>
+</body>
+</html>

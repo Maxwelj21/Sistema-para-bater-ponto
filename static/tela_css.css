@@ -1,0 +1,443 @@
+/* 1. Reset Básico e Configuração da Fonte */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Fonte limpa */
+    background-color: #f7f7f7; /* Fundo levemente cinza/branco */
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    min-height: 100vh; /* Ocupa a altura total da viewport */
+}
+
+/* 2. Container Principal (Simula a borda leve da imagem) */
+.login-container, .funcionario-container {
+    padding: 40px;
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); /* Sombra suave */
+    border-radius: 12px;
+    max-width: 900px;
+    width: 90%;
+}
+
+/* 3. Caixa do Login */
+.login-box {
+    width: 320px; /* Largura fixa para um visual contido */
+    padding: 20px;
+    text-align: center;
+}
+
+/* 4. Título */
+.login-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.login-title i {
+    color: #4CAF50; /* Verde para o ícone de impressão digital */
+    margin-right: 10px;
+}
+
+/* 5. Formulário e Inputs */
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.3s;
+}
+
+.login-form input:focus {
+    border-color: #4CAF50;
+    outline: none;
+}
+
+/* 6. Botão Principal */
+.btn-continue {
+    width: 100%;
+    padding: 12px;
+    background-color: #4CAF50; /* Verde vibrante */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-continue:hover {
+    background-color: #45a049;
+}
+
+.btn-continue:active {
+    transform: translateY(1px);
+}
+
+/* 7. Rodapé do Login */
+.login-footer {
+    margin-top: 20px;
+    font-size: 0.9rem;
+}
+
+.link-forgot {
+    color: #007bff;
+    text-decoration: none;
+    display: block;
+    margin-top: 10px;
+}
+
+.link-forgot:hover {
+    text-decoration: underline;
+}
+
+
+/* --- Estilos de Mensagens Flash --- */
+.flash-messages {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.flash-messages li {
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.flash-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.flash-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.flash-warning, .flash-info {
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+}
+
+/* --- Estilos do Dashboard (Funcionário / RH / Encarregado) --- */
+.body-funcionario {
+    /* Remove a centralização forçada de 100vh do login, para permitir rolar */
+    min-height: auto;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+.welcome-message {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.management-title {
+    color: #007bff;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #eee;
+}
+
+.mt-4 {
+    margin-top: 20px;
+}
+
+/* Grid de Pontos/Status */
+.point-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.point-card {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid;
+    transition: transform 0.2s;
+}
+
+.point-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.point-card .icon-small {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    opacity: 0.7;
+}
+
+/* Área de Ação Principal (Bater Ponto) */
+.main-action-area {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.large-circle-button {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border: 5px solid white; /* Borda interna para efeito */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.large-circle-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.large-circle-button .icon-large {
+    font-size: 3rem;
+    margin-bottom: 5px;
+}
+
+/* Botões de Ação Geral (Menores, Quadrados) */
+.action-button {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    padding: 10px 15px;
+    transition: background-color 0.3s, transform 0.1s;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+.action-button:hover {
+    background-color: #45a049;
+}
+.action-button:active {
+    transform: translateY(1px);
+}
+
+.action-button .icon-large { 
+    font-size: 2.5rem; 
+    margin-bottom: 5px; 
+}
+.button-text { 
+    font-size: 1rem; 
+}
+.small-text { 
+    font-size: 0.75rem; 
+    opacity: 0.9; 
+}
+
+.dashboard-grid { 
+    display: flex; 
+    justify-content: flex-start; /* Alinha à esquerda */
+    gap: 15px; 
+    flex-wrap: wrap; 
+    margin-bottom: 20px; 
+}
+
+.small-icon-button { 
+    background-color: #007bff; 
+    color: white; 
+    flex-grow: 1; 
+    min-width: 150px; 
+    max-width: 200px; 
+    padding: 15px; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.small-icon-button:hover { 
+    background-color: #0056b3; 
+}
+
+/* Estilos de Tabela para o Histórico de Pontos */
+.table-historico { 
+    width: 100%; 
+    border-collapse: collapse; 
+    margin-top: 15px; 
+}
+.table-historico th, .table-historico td { 
+    border: 1px solid #ddd; 
+    padding: 10px; 
+    text-align: center;
+    font-size: 0.9rem;
+}
+.table-historico th { 
+    background-color: #f0f0f0; 
+    font-weight: 600;
+}
+
+.table-historico tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Estilos para tags/status na tabela */
+.tag-falta {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: #dc3545; /* Vermelho para falta */
+    color: white;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.tag-abono {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: #ffc107; /* Amarelo/Laranja para abono */
+    color: #333;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.tag-presente {
+    display: inline-block;
+    padding: 4px 8px;
+    background-color: #28a745; /* Verde para presente */
+    color: white;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.missed {
+    opacity: 0.5; /* Opacidade para pontos não batidos no dia */
+}
+
+/* Botão de Abono */
+.btn-abono {
+    background-color: #17a2b8; /* Ciano/Azul claro */
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background-color 0.2s;
+}
+.btn-abono:hover:not([disabled]) {
+    background-color: #138496;
+}
+.btn-abono[disabled] {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* Layout do Painel Encarregado/RH */
+.dashboard-grid.large-actions {
+    justify-content: space-around;
+}
+
+.square-button {
+    height: 150px;
+    min-width: 150px;
+}
+
+.action-management {
+    background-color: #007bff;
+}
+.action-management:hover {
+    background-color: #0056b3;
+}
+
+.action-personal {
+    background-color: #6f42c1; /* Roxo para ações pessoais */
+}
+.action-personal:hover {
+    background-color: #5a35a4;
+}
+
+.employee-list-small {
+    padding: 10px 0;
+    border-top: 1px solid #eee;
+}
+.employee-list-small p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Links de Navegação */
+.back-link {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ------------------------------------------------------------------ */
+/* Estilos MOVIMENTADOS de tela_funcionario.html (Bloco Style removido) */
+/* ------------------------------------------------------------------ */
+
+.point-card.completed {
+    background-color: #d4edda; /* Verde claro */
+    border-color: #c3e6cb;
+    color: #155724;
+}
+.point-card.pending {
+    background-color: #fff3cd; /* Amarelo claro */
+    border-color: #ffeeba;
+}
+.point-card h3 { 
+    font-size: 0.9rem; 
+    margin-top: 5px; 
+    color: #555; 
+}
+.point-time { 
+    font-size: 1.2rem; 
+    font-weight: 700; 
+    margin-top: 5px; 
+    color: #333; 
+}
+
+/* Estilo para Botão de Logout (Removido o estilo inline) */
+.action-logout {
+    background-color: #dc3545 !important; /* Cor vermelha para sair */
+    color: white !important;
+}
+.action-logout:hover {
+    background-color: #c82333 !important; /* Vermelho escuro no hover */
+}

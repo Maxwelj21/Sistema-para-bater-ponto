@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Histórico de Pontos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='tela_css.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-funcionario">
+    <div class="funcionario-container">
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}<ul class="flash-messages">{% for category, message in messages %}<li class="{{ category }} flash-{{ category }}">{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+
+        <h1 class="welcome-message management-title"><i class="fas fa-calendar-alt"></i> Meu Histórico de Pontos</h1>
+        <h2 class="section-title">Funcionário: {{ nome }}</h2>
+        <a href="{{ url_for('tela_funcionario') }}" class="back-link"><i class="fas fa-arrow-left"></i> Voltar ao Dashboard</a>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Ponto 1</th>
+                        <th>Ponto 2</th>
+                        <th>Ponto 3</th>
+                        <th>Ponto 4</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ponto in historico %}
+                    <tr>
+                        <td>{{ ponto.data }}</td>
+                        <td class="{{ 'missed' if not ponto.ponto1 else '' }}">{{ ponto.ponto1 or 'FALTA' }}</td>
+                        <td>{{ ponto.ponto2 or '-' }}</td>
+                        <td>{{ ponto.ponto3 or '-' }}</td>
+                        <td class="{{ 'missed' if not ponto.ponto4 and ponto.ponto1 else '' }}">{{ ponto.ponto4 or '-' }}</td>
+                        <td>
+                            {% if ponto.abono == 'FALTA ABONADA' %}
+                                <span class="tag-abono">ABONADO</span>
+                            {% elif not ponto.ponto1 %}
+                                <span class="tag-falta">FALTA</span>
+                            {% else %}
+                                <span class="tag-presente">PRESENTE</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+    </div>
+</body>
+</html>
